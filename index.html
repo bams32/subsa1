@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBSA - Logement étudiant simple et sûr</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+    
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Language Selector -->
+        <div class="language-selector" style="position: absolute; top: 20px; right: 20px; display: flex; gap: 5px; z-index: 100;">
+            <button class="lang-btn" id="lang-toggle" onclick="toggleLangMenu()" title="Changer de langue" style="display: flex; align-items: center; gap: 5px;">
+                <i class='bx bx-globe' style="font-size: 22px;"></i>
+            </button>
+            <div id="lang-menu" style="display: none; position: absolute; top: 35px; right: 0; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px #74b9ff44; padding: 8px 0; min-width: 110px;">
+                <button class="lang-btn" onclick="changeLanguage('fr')"><span style="margin-right:6px;">🇫🇷</span>Français</button>
+                <button class="lang-btn" onclick="changeLanguage('en')"><span style="margin-right:6px;">🇬🇧</span>English</button>
+                <button class="lang-btn" onclick="changeLanguage('ar')"><span style="margin-right:6px;">🇲🇦</span>العربية</button>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo-block">
+            <img src="images/Logo.png" alt="Logo SUBSA">
+        </div>
+
+        <!-- Boutons principaux -->
+        <div class="main-buttons">
+            <button class="btn btn-primary" onclick="showHousingList()">
+                <span style="font-size: 20px;">🏠</span> Logements
+            </button>
+            <button class="btn btn-secondary" onclick="showJobList()">
+                <span style="font-size: 20px;">💼</span> Travail
+            </button>
+        </div>
+
+        <!-- Barre de recherche et filtre -->
+        <div class="search-bar-wrapper">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher sur SUBSA..." class="search-bar-input">
+            <select id="categorySelect" class="search-bar-select">
+                <option value="">Catégorie</option>
+                <option value="studio">Studio</option>
+                <option value="colocation">Colocation</option>
+                <option value="appartement">Appartement</option>
+                <option value="maison">Maison</option>
+                <option value="menage">Ménage</option>
+                <option value="garde">Garde d'enfants</option>
+                <option value="serveur">Serveur</option>
+                <option value="autre">Autre</option>
+            </select>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-image">
+            <div class="hero-img">
+                <div class="verified-badge">
+                    ✓ Annonces vérifiées
+                </div>
+            </div>
+        </div>
+
+        <!-- Catégories -->
+        <div class="categories">
+            <h2>Logement</h2>
+            <p style="color: #636e72; margin-bottom: 15px; font-size: 14px;">Location & Colocation</p>
+            <div class="category-grid">
+                <div class="category-card" onclick="alert('Studios à venir !')">
+                    <div class="category-icon studios-icon">📚</div>
+                    <div class="category-title">Studios</div>
+                    <div class="category-subtitle">Logements individuels</div>
+                </div>
+                <div class="category-card" onclick="alert('Colocation à venir !')">
+                    <div class="category-icon colocation-icon">👥</div>
+                    <div class="category-title">Colocation</div>
+                    <div class="category-subtitle">Logements partagés</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-links">
+            <a class="footer-link" href="#">Conditions d'utilisation</a>
+            <a class="footer-link" href="#">Politique de confidentialité</a>
+            <a class="footer-link" href="#">Support</a>
+        </div>
+    </div>
+
+    <!-- Menu de navigation fixe en bas -->
+    <div class="bottom-nav">
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" onclick="setActiveNav(this, 'home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Accueil</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showHousingList(); setActiveNav(this, 'housing')">
+                <div class="nav-icon">🏢</div>
+                <div class="nav-label">Maison</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showJobList(); setActiveNav(this, 'job')">
+                <div class="nav-icon">💼</div>
+                <div class="nav-label">Travail</div>
+            </a>
+            <a href="#" class="nav-item" onclick="alert('Fonction Publier à venir'); setActiveNav(this, 'publish')">
+                <div class="nav-icon">➕</div>
+                <div class="nav-label">Publier</div>
+            </a>
+        </div>
+    </div>
+
+   
+    
+</body>
+</html>
